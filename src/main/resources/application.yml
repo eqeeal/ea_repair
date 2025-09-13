@@ -1,0 +1,58 @@
+# Tomcat
+server:
+    tomcat:
+        uri-encoding: UTF-8
+    port: 8080
+    servlet:
+        context-path: /cl
+
+
+
+spring:
+    datasource:
+        driverClassName: com.mysql.cj.jdbc.Driver
+        url: jdbc:mysql://127.0.0.1:3306/ea_repair?useUnicode=true&characterEncoding=utf-8&useJDBCCompliantTimezoneShift=true&useLegacyDatetimeCode=false&serverTimezone=GMT%2B8&useSSL=false
+        username: root
+        password: 123456
+
+    servlet:
+      multipart:
+        max-file-size: 300MB
+        max-request-size: 300MB
+    resources:
+      static-locations: classpath:static/,file:static/
+
+#mybatis
+mybatis-plus:
+  mapper-locations: classpath*:mapper/*.xml
+  #实体扫描，多个package用逗号或者分号分隔
+  typeAliasesPackage: com.cl.entity
+  global-config:
+    #主键类型  0:"数据库ID自增", 1:"用户输入ID",2:"全局唯一ID (数字类型唯一ID)", 3:"全局唯一ID UUID";
+    id-type: 1
+    #字段策略 0:"忽略判断",1:"非 NULL 判断"),2:"非空判断"
+    field-strategy: 1
+    #驼峰下划线转换
+    db-column-underline: true
+    #刷新mapper 调试神器
+    refresh-mapper: true
+    #逻辑删除配置
+    logic-delete-value: -1
+    logic-not-delete-value: 0
+    #自定义SQL注入器
+    sql-injector: com.baomidou.mybatisplus.mapper.LogicSqlInjector
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+    call-setters-on-nulls: true
+    #springboot 项目mybatis plus 设置 jdbcTypeForNull (oracle数据库需配置JdbcType.NULL, 默认是Other)
+    jdbc-type-for-null: 'null' 
+alipay:
+  appId: 9021000136642980
+
+
+  appPrivateKey: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDHG9Vmw/jgSX3zahGC7ISkS0Od6GPFF/snT0q3xEFsRmmzjITaCdOe55T7L0xKMkSZfZ9tCNbAkE1jY2wDqiOD2Kr0mFJniJZujT0tFO0rtpwM591PZBWddY60MKs3MT9l8cTRdmCoZaLYcthNJk61QhMVLU8LZjMR7kU1vFYSKkIxq6/ntDKMTQxKqVf35u8ZgU9Ft8wjNQnHLdaivspoxiTbQwHNRMIDNHJY7Lh9jWtj1ovm3WVQGd540/HhCRie+yapjV9uG71mu3tfHHSRH5eDqjSOMOBeHeTVQmig/940Hh0jhygjC8kitngBuex/ZbhrTPHnBVB7vqYT/EWxAgMBAAECggEAJ1ArlprjLQXVxJYQ1xT0K6xgsXENIgFWKbDSQ+6QLFzKyhTYtmRyUFHRbLcuDQhX2yaer9yq6mKTpSggT6jsUkAZoSniO2cQrMteZORY3+Sycynk3KQaUHjBsHpblA45Qlu2TNVeyGEpAivK4ZDKwadGNUw46ztGoie1qqKBLByqiYWrNfFGbyvOfZqI7QxDdLSgBFpkbbTzqQqN6TU9N98dEEc6m9Fhhb2uNPKWufdT9oL4vA3HXOfp1zu843sRHnvjGfYoKZ7k0rfM0tXdvNyjq6BcIPjc9NhlkdGTNA1zGbLqgGkE6FFZlZwKrsv48poetrUyCXRGVAsVY6v7sQKBgQDyuE6YzNAc+zvSutEX6MUdTeepV2da+3rMg7yCS32iBOsv123tDEv1fhBNBqdQL5qvga1tq3YgPRjEMpPY0Tn5yd5HynxO6VY+lcpCNaaTr1B5p68f1iIm9hut4pcos0ACfzadmEk0vTDegc9u9NErrWQNVYzjKeZKBZ31ZpMedwKBgQDSAK3zgJGyo8cfQufealnB8wHu36BudnBhOu52NxBIp6q+5iaw02kQb1DbmF5XW9XPyfdvwoPtk9l7JuHEZ0DnaFyzY9RTjMhgAECarr+zFp+0XigIvkodtwmGwDK1LH17LfCsgXBVVwMoiEJuDIpFjpo2qWq8YvD5KRoX+PT/FwKBgBXNhonlRACGdN4+F9A9AY/bUqb8ifU7R9GdN87Adz2ZkYLPqDk19JDNzSsOIPNsA0omrOyADXFh65qcLHm6eam9f3EVeEsiXLPsgqml5hu4ENOMw4dpldHII75f71Ihn+tZgA9yAYlyQTSLlpWR+kQhJC6qc6hoOB6IGKNVnnuLAoGBAKeCiz7Uq2NHaKnzAGlVg8tFP6F/F8WFDBdCnrwFKCQMOhKUGwCpYgEOCf1gCMC+LErW21x2WC3F5ZBqb2PuyMLNaERfuRn8DkklamL4SUldHn8NK/ntb8lMG3k1Dj2eA2miN3wis6wfABHwvqxxrEnXegNoGA+1DGpy8rF0kFh5AoGAGHYRDPkQBHuObZ6k4hrOSo10IA629AgDF+UEi7fY7wQ0jPqFU/eIUqbNORSujfRFaTTZA0QIBg7PB+LaWgWs5ZkP/GnWUiuaQvHzKRnNER4Mz32L/Obvwe0m3miexKK1SaEHY+QF5meh3ciYIF8jiNnQOnePNWGXI078mgN3tMk=
+
+  alipayPublicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAk6CtDLxS5vYwwMgg+R06BCVhFk6XTwlZYFGeEZnx6RqodYrb4FPVRzf+Ep27feUc6CUvNcPJAjpkeCBUJvi8oa1vzynBREZBMeo0U9htt7M9jEW/2rrs62zDkhTCFaHjiODliYvf3xsPQHrWz24cqDTZYmRsxO6zAxY5KYcGgyR0g1SZR+zljWlR3Dyal/bbt3msKuxv4j4Bb9uAJYF+4naLVUXINUe0QLEn5q4Y1LDg/c7QhJzXWv2V0abd/+paUbrGu7Y0Z85LUrXZmL+kOuIKc1xMp7vH1xSBjVB4y+K29gyGAy7FfWuU+qj8gyoBiMdpMDhCO+goblR439vW+wIDAQAB
+
+  notifyUrl: localhost:8080/cl/alipay/notify

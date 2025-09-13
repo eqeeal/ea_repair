@@ -1,0 +1,19 @@
+# 忽略 target 目录及其所有内容
+target/
+# 忽略所有 .class 文件
+*.class
+*.war
+# 忽略所有 .jar 文件
+*.jar
+*.jar.original
+# 忽略所有 .log 文件
+*.log
+
+# 忽略 IDE 特定文件（如使用 IntelliJ IDEA）
+.idea/
+*.iml
+
+# 忽略系统临时文件
+*~
+# 忽略静态资源文件
+src/main/resources/static/file/**

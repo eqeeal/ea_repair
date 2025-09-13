@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.WanchengdingdanDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.WanchengdingdanEntity" id="wanchengdingdanMap">
+        <result property="weixiuyouxingming" column="weixiuyouxingming"/>
+        <result property="weixiuyuangonghao" column="weixiuyuangonghao"/>
+        <result property="tupian" column="tupian"/>
+        <result property="shangmenweixiushijian" column="shangmenweixiushijian"/>
+        <result property="guzhangyuanyin" column="guzhangyuanyin"/>
+        <result property="weixiudizhi" column="weixiudizhi"/>
+        <result property="yonghuzhanghao" column="yonghuzhanghao"/>
+        <result property="yonghushouji" column="yonghushouji"/>
+        <result property="yonghuxingming" column="yonghuxingming"/>
+        <result property="wanchengshijian" column="wanchengshijian"/>
+        <result property="crossuserid" column="crossuserid"/>
+        <result property="crossrefid" column="crossrefid"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.WanchengdingdanView" >
+
+		SELECT  wanchengdingdan.* FROM wanchengdingdan  wanchengdingdan 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.WanchengdingdanView" >
+		SELECT * FROM wanchengdingdan  wanchengdingdan <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
